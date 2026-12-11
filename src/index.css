@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+    transition: font-size 0.2s ease;
+  }
+
+  html.font-scale-lg {
+    font-size: 18px;
+  }
+
+  body {
+    background-color: #FAF0CF;
+    /* Sutil luz dorada superior + filigrana litúrgica de cruces muy tenue sobre amarillo pergamino gastado */
+    background-image:
+      radial-gradient(ellipse 85% 460px at 50% 0%, rgba(247, 188, 45, 0.28), transparent 72%),
+      url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23B8451A' stroke-opacity='0.065' stroke-width='1'%3E%3Cpath d='M28 22v12M22 28h12'/%3E%3Ccircle cx='28' cy='28' r='1.5'/%3E%3C/g%3E%3C/svg%3E");
+    color: #241D17;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: 'Lora', Georgia, serif;
+  }
+}
+
+@keyframes goldPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(229, 168, 35, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(229, 168, 35, 0);
+  }
+}
+
+.santisimo-pulse {
+  animation: goldPulse 2.4s infinite ease-in-out;
+}
+
+/* Tarjeta litúrgica con sutil filete superior azul/dorado */
+.parish-card {
+  background-color: #FFFDF7;
+  border: 1px solid #DEC996;
+  box-shadow: 0 4px 20px -4px rgba(120, 82, 20, 0.09);
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-modal {
+  animation: modalIn 0.18s ease-out;
+}
+
+.animate-toast {
+  animation: toastIn 0.22s ease-out;
+}
