@@ -1,28 +1,38 @@
-# Parroquia San Gregorio Magno – Mangomarca (Prototipo Navegable)
+# Parroquia San Gregorio Magno – Mangomarca
 
-Prototipo web interactivo, cálido, sobrio y responsivo para la **Parroquia San Gregorio Magno – Mangomarca** (Diócesis de Chosica · Vicaría III, San Juan de Lurigancho, Lima – Perú), guiada pastoralmente por el **P. Víctor García**.
+Sitio web pastoral y centro de gestión comunitaria para la **Parroquia San Gregorio Magno – Mangomarca** (Diócesis de Chosica · Vicaría III, San Juan de Lurigancho, Lima – Perú), construida con **React + Vite + Tailwind CSS**, **Supabase (PostgreSQL + RLS + Auth)** y despliegue automático en **GitHub Pages**.
 
-## Características principales
+## 1. Configuración en Supabase (Paso a paso)
 
-- **Barra superior en vivo:** Estado del Templo, Capilla del Santísimo (con indicador dorado en tiempo real), Despacho Parroquial, acceso a mapa y botón de lectura cómoda `A+`.
-- **6 secciones públicas completas:**
-  1. **Inicio:** Bienvenida pastoral, fachada arquitectónica restaurada, aviso urgente en vivo, accesos rápidos, convocatorias activas, próximas 3 actividades y bloque de crecimiento espiritual + obras.
-  2. **Horarios:** Misas dominicales, diarias, confesiones, adoración y despacho (etiquetados como *referenciales por confirmar*).
-  3. **Sacramentos y Trámites:** Solicitud online de Actas/Partidas, lista de espera *«Avísame cuando abran»* y puente directo para *Conversar / Agendar cita con el Padre*.
-  4. **Calendario Parroquial:** Filtrable por *Liturgia*, *Jóvenes y Misión*, *Catequesis*, *Acompañamiento Familiar* y *Solidaridad*.
-  5. **Comunidad:** Explorador de grupos pastorales (con énfasis juvenil e intergeneracional), jornadas de trabajo (*«Me apunto en 15 seg»*) y Buzón Parroquial.
-  6. **Obras y Apoyo:** Avance transparente de proyectos del templo y canales de aporte (Yape, Plin, cuenta bancaria y voluntariado).
-- **Centro de Mando / Panel Parroquial (Demo):** 5 pestañas sin tecnicismos con persistencia en `localStorage`, edición en vivo de horarios, gestión de jornadas, bandeja con respuestas prellenadas a WhatsApp/correo y exportación CSV para Excel.
+1. Abre tu proyecto en Supabase → **SQL Editor**.
+2. Ejecuta primero el contenido de `supabase/01_schema_y_seguridad.sql` (crea las tablas con políticas **Row Level Security** para que cualquier feligrés pueda consultar horarios/eventos y enviar trámites sin login, mientras que la lectura de datos personales y edición quedan protegidas).
+3. Ejecuta luego `supabase/02_seed_sgm.sql` (carga el estado inicial, horarios referenciales, eventos y jornadas de Mangomarca).
+4. En Supabase → **Authentication → Users → Add user**, crea la cuenta de correo y contraseña para Secretaría / Encargado / Párroco.
 
-## Comandos
+## 2. Variables de entorno locales (`.env`)
+
+Copia `.env.example` como `.env` y coloca tus credenciales (Project Settings → API):
+
+```env
+VITE_SUPABASE_URL=https://tu-proyecto.supabase.co
+VITE_SUPABASE_ANON_KEY=tu-clave-publica-anon
+```
+
+> Si no defines `.env`, el sitio activa automáticamente un **respaldo local en el navegador** para que la vista previa nunca se rompa.
+
+## 3. Despliegue automático en GitHub Pages (`anthony-gamio/SGM`)
+
+1. En GitHub → **Settings → Secrets and variables → Actions**, crea dos *Repository secrets*:
+   - `VITE_SUPABASE_URL`
+   - `VITE_SUPABASE_ANON_KEY`
+2. En GitHub → **Settings → Pages → Build and deployment**, elige **Source: GitHub Actions**.
+3. Cada `git push` a la rama `main` ejecutará `.github/workflows/deploy.yml` y publicará el sitio en:
+   `https://anthony-gamio.github.io/SGM/`
+
+## 4. Comandos locales
 
 ```bash
 npm install
 npm run dev
-```
-
-Para generar versión estática lista para desplegar (Vercel, Netlify, Cloudflare Pages):
-
-```bash
 npm run build
 ```

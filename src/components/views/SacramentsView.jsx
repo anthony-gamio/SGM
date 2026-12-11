@@ -10,8 +10,8 @@ import {
 import { useParish } from '../../context/ParishContext';
 
 export default function SacramentsView({ onOpenModal }) {
-  const { state, submitCertificateRequest } = useParish();
-  const { sacramentCampaigns, waitlist } = state;
+  const { state, submitCertificateRequest, getWaitlistCount } = useParish();
+  const { sacramentCampaigns } = state;
 
   const [form, setForm] = useState({
     certificateType: 'Partida de Bautismo',
@@ -25,9 +25,10 @@ export default function SacramentsView({ onOpenModal }) {
   });
   const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    submitCertificateRequest(form);
+    const ok = await submitCertificateRequest(form);
+    if (!ok) return;
     setSubmitted(true);
     setForm({
       certificateType: 'Partida de Bautismo',
@@ -250,7 +251,7 @@ export default function SacramentsView({ onOpenModal }) {
 
             <div className="space-y-3.5">
               {sacramentCampaigns.map((camp) => {
-                const count = waitlist.filter((w) => w.sacrament === camp.sacrament).length;
+                const count = getWaitlistCount(camp.sacrament);
                 return (
                   <div
                     key={camp.id}

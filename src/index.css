@@ -15,10 +15,12 @@
 
   body {
     background-color: #FAF0CF;
-    /* Sutil luz dorada superior + filigrana litúrgica de cruces muy tenue sobre amarillo pergamino gastado */
+    /* Luz cálida de vitral desde lo alto + filigrana sutil de cruces gregorianas sobre pergamino claro */
     background-image:
-      radial-gradient(ellipse 85% 460px at 50% 0%, rgba(247, 188, 45, 0.28), transparent 72%),
-      url("data:image/svg+xml,%3Csvg width='56' height='56' viewBox='0 0 56 56' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23B8451A' stroke-opacity='0.065' stroke-width='1'%3E%3Cpath d='M28 22v12M22 28h12'/%3E%3Ccircle cx='28' cy='28' r='1.5'/%3E%3C/g%3E%3C/svg%3E");
+      radial-gradient(ellipse 90% 520px at 50% 0%, rgba(247, 190, 48, 0.30), transparent 74%),
+      radial-gradient(circle at 12% 18%, rgba(30, 68, 113, 0.06), transparent 40%),
+      radial-gradient(circle at 88% 22%, rgba(184, 69, 26, 0.06), transparent 40%),
+      url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23B8451A' stroke-opacity='0.055' stroke-width='1'%3E%3Cpath d='M32 24v16M24 32h16'/%3E%3Ccircle cx='32' cy='32' r='2'/%3E%3C/g%3E%3C/svg%3E");
     color: #241D17;
   }
 
@@ -29,10 +31,10 @@
 
 @keyframes goldPulse {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgba(229, 168, 35, 0.7);
+    box-shadow: 0 0 0 0 rgba(229, 168, 35, 0.78);
   }
   50% {
-    box-shadow: 0 0 0 7px rgba(229, 168, 35, 0);
+    box-shadow: 0 0 0 8px rgba(229, 168, 35, 0);
   }
 }
 
@@ -40,11 +42,22 @@
   animation: goldPulse 2.4s infinite ease-in-out;
 }
 
-/* Tarjeta litúrgica con sutil filete superior azul/dorado */
-.parish-card {
+/* Marco estilo Misal Romano: doble filete interior dorado muy sereno */
+.missal-frame {
   background-color: #FFFDF7;
-  border: 1px solid #DEC996;
-  box-shadow: 0 4px 20px -4px rgba(120, 82, 20, 0.09);
+  border: 1px solid #D8BE82;
+  box-shadow:
+    inset 0 0 0 4px #FFFDF7,
+    inset 0 0 0 5px rgba(216, 190, 130, 0.45),
+    0 8px 26px -8px rgba(120, 74, 18, 0.12);
+}
+
+/* Marco litúrgico para ventanas/vitrales con aura cálida */
+.sanctuary-arch {
+  border-top-left-radius: 2rem;
+  border-top-right-radius: 2rem;
+  border-bottom-left-radius: 1.25rem;
+  border-bottom-right-radius: 1.25rem;
 }
 
 @keyframes modalIn {

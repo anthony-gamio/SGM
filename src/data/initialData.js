@@ -19,7 +19,34 @@ export const INITIAL_PARISH_STATE = {
     facebookLabel: 'facebook.com/parroquiasgm',
     mapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Parroquia+San+Gregorio+Magno+Av+Las+Lomas+1590+Mangomarca+San+Juan+de+Lurigancho',
-    heroImage: '/fachada-sgm.jpg',
+    heroImage: 'fachada-sgm.jpg',
+    stainedGlassImage: 'vitral-sgm.jpg',
+    logoImage: 'logo-sgm.jpg',
+  },
+
+  liturgy: {
+    season: 'Tiempo de Adviento',
+    liturgicalSubtitle: 'Vigilia, esperanza y preparación del corazón',
+    verse: '«Preparad el camino del Señor, allanad sus senderos.» (Lc 3, 4)',
+    gregoryNote:
+      'San Gregorio Magno enseña que la Sagrada Escritura crece con quien la lee en oración: entrar al templo es abrir el corazón a la Palabra, a Cristo vivo en la Eucaristía y al amor concreto al hermano.',
+    pillars: [
+      {
+        title: 'Palabra y Doctrina',
+        latin: 'Verbum Dei',
+        text: 'Arraigados en la fe de los Apóstoles, la Sagrada Escritura y el Magisterio vivo de la Iglesia Católica.',
+      },
+      {
+        title: 'Eucaristía y Adoración',
+        latin: 'Fons et Culmen',
+        text: 'Fuente y cumbre de la vida cristiana: la Santa Misa y el encuentro silencioso con el Santísimo Sacramento.',
+      },
+      {
+        title: 'Caridad y Misión',
+        latin: 'Servus Servorum Dei',
+        text: 'El espíritu pastoral de San Gregorio Magno hecho cercanía con los jóvenes, las familias y los más necesitados.',
+      },
+    ],
   },
 
   liveStatus: {

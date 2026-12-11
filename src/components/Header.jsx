@@ -9,6 +9,7 @@ import {
   Type,
 } from 'lucide-react';
 import { useParish } from '../context/ParishContext';
+import { resolveAssetUrl } from '../lib/supabase';
 
 const NAV_ITEMS = [
   { id: 'inicio', label: 'Inicio' },
@@ -20,14 +21,16 @@ const NAV_ITEMS = [
 ];
 
 export default function Header({ activeSection, onNavigate, isAdminOpen, onToggleAdmin }) {
-  const { state, largeFont, setLargeFont } = useParish();
+  const { state, isSupabaseConfigured, authUser, largeFont, setLargeFont } = useParish();
   const { liveStatus, parishInfo } = state;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const pendingCount =
-    state.certificateRequests.filter((i) => i.status === 'Pendiente').length +
-    state.priestAppointments.filter((i) => i.status === 'Pendiente').length +
-    state.mailboxMessages.filter((i) => i.status === 'Pendiente').length;
+  const showPendingBadge = !isSupabaseConfigured || Boolean(authUser);
+  const pendingCount = showPendingBadge
+    ? state.certificateRequests.filter((i) => i.status === 'Pendiente').length +
+      state.priestAppointments.filter((i) => i.status === 'Pendiente').length +
+      state.mailboxMessages.filter((i) => i.status === 'Pendiente').length
+    : 0;
 
   const handleNav = (id) => {
     onNavigate(id);
@@ -133,7 +136,7 @@ export default function Header({ activeSection, onNavigate, isAdminOpen, onToggl
           >
             <div className="w-12 h-12 xl:w-[52px] xl:h-[52px] rounded-full overflow-hidden ring-2 ring-gold shadow-sm bg-[#FDD043] shrink-0 group-hover:scale-105 transition-transform">
               <img
-                src="/logo-sgm.jpg"
+                src={resolveAssetUrl(parishInfo.logoImage || 'logo-sgm.jpg')}
                 alt="Escudo Parroquia San Gregorio Magno - Mangomarca"
                 className="w-full h-full object-cover"
               />

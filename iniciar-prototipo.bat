@@ -12,9 +12,9 @@ if %errorlevel% neq 0 (
 )
 
 echo ==============================================================
-echo   Parroquia San Gregorio Magno - Mangomarca (Prototipo Vivo)
-echo   Abriendo en http://localhost:5173
+echo   Parroquia San Gregorio Magno - Mangomarca (Sitio Web)
+echo   Abriendo en http://localhost:5173/SGM/
 echo ==============================================================
-start "" "http://localhost:5173"
+start "" "http://localhost:5173/SGM/"
 call npm.cmd run dev
 pause

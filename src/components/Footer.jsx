@@ -1,6 +1,7 @@
 import React from 'react';
 import { MapPin, Phone, Clock, Lock, ExternalLink } from 'lucide-react';
 import { useParish } from '../context/ParishContext';
+import { resolveAssetUrl } from '../lib/supabase';
 
 export default function Footer({ onNavigate, onOpenAdmin }) {
   const { state } = useParish();
@@ -14,7 +15,7 @@ export default function Footer({ onNavigate, onOpenAdmin }) {
           <div className="flex items-center gap-3.5">
             <div className="w-16 h-16 rounded-full overflow-hidden ring-2 ring-gold shadow-md bg-[#FDD043] shrink-0">
               <img
-                src="/logo-sgm.jpg"
+                src={resolveAssetUrl(parishInfo.logoImage || 'logo-sgm.jpg')}
                 alt="Escudo Parroquia San Gregorio Magno"
                 className="w-full h-full object-cover"
               />

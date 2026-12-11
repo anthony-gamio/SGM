@@ -12,7 +12,7 @@ import {
 import { useParish } from '../../context/ParishContext';
 
 export default function CommunityView({ scrollTarget, onClearScrollTarget, onOpenModal }) {
-  const { state, submitMailboxMessage } = useParish();
+  const { state, submitMailboxMessage, getWorkdayVolunteerTotal } = useParish();
   const { pastoralGroups, workdays } = state;
 
   const [boxForm, setBoxForm] = useState({
@@ -34,9 +34,10 @@ export default function CommunityView({ scrollTarget, onClearScrollTarget, onOpe
     }
   }, [scrollTarget, onClearScrollTarget]);
 
-  const handleMailboxSubmit = (e) => {
+  const handleMailboxSubmit = async (e) => {
     e.preventDefault();
-    submitMailboxMessage(boxForm);
+    const ok = await submitMailboxMessage(boxForm);
+    if (!ok) return;
     setBoxSent(true);
     setBoxForm({
       type: 'Intención de Oración',
@@ -141,7 +142,7 @@ export default function CommunityView({ scrollTarget, onClearScrollTarget, onOpe
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             {activeWorkdays.map((wk) => {
-              const count = (wk.seedBaseCount || 0) + wk.volunteers.length;
+              const count = getWorkdayVolunteerTotal(wk);
               const pct = Math.min(100, Math.round((count / wk.goalVolunteers) * 100));
               return (
                 <div
